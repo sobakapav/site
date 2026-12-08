@@ -125,7 +125,7 @@ const cheatsheetSchema = () => z.object({
   cases: z.array(z.object({
     title: z.string().optional(),
     text: z.string().optional(),
-  })),
+  })).optional(),
   goodExample: z.object({
     text: z.string().optional(),
     link: z.string().optional(),
