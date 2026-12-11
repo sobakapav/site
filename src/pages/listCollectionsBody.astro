@@ -1,0 +1,127 @@
+---
+import Layout from '~/layouts/Layout.astro';
+import fs from 'node:fs/promises';
+
+import { getCollection } from 'astro:content';
+
+const metadata = {
+  title: 'Списки',
+};
+
+const services = await getCollection('services');
+const serviceFiles = services.map(item => ({slug: item.slug, body: fs.readFile(item.filePath, 'utf-8')}));
+
+const post = await getCollection('post');
+const postFiles = post.map(item => ({slug: item.id, body: fs.readFile(item.filePath, 'utf-8')}));
+
+const portfolio = await getCollection('portfolio');
+const portfolioFiles = portfolio.map(item => ({slug: item.slug, body: fs.readFile(item.filePath, 'utf-8')}));
+
+const research = await getCollection('research');
+const researchFiles = research.map(item => ({slug: item.slug, body: fs.readFile(item.filePath, 'utf-8')}));
+
+const design2dev = await getCollection('design2dev');
+const design2devFiles = design2dev.map(item => ({slug: item.slug, body: fs.readFile(item.filePath, 'utf-8')}));
+
+const cheatsheets = await getCollection('cheatsheets');
+const cheatsheetsFiles = cheatsheets.map(item => ({slug: item.slug, body: fs.readFile(item.filePath, 'utf-8')}));
+
+const industries = await getCollection('industries');
+const industriesFiles = industries.map(item => ({slug: item.slug, body: fs.readFile(item.filePath, 'utf-8')}));
+
+const interfaceTypes = await getCollection('interface-types');
+const interfaceTypesFiles = interfaceTypes.map(item => ({slug: item.slug, body: fs.readFile(item.filePath, 'utf-8')}));
+
+---
+
+<Layout metadata={metadata}>
+  <style>
+    h1 {
+      font-size: 32px;
+      font-weight: bold;
+    }    
+    h2 {
+      font-size: 28px;
+      font-weight: bold;
+    }
+    a {
+      text-decoration: revert;
+      color: revert;
+    }
+  </style>
+  <ul>
+    <li><a href="#a-services">Сервисы</a></li>
+    <li><a href="#a-blog">Статьи</a></li>
+    <li><a href="#a-portfolio">Портфолио</a></li>
+    <li><a href="#a-research">Research</a></li>
+    <li><a href="#a-design2dev">design2dev</a></li>
+    <li><a href="#a-cheatsheets">cheatsheets</a></li>
+    <li><a href="#a-industries">industries</a></li>
+    <li><a href="#a-interfaceTypes">interface types</a></li>
+  </ul>
+  
+  <h1 id="a-services">Сервисы</h1>
+  {serviceFiles.map(elem => (
+    <>
+      <h2>{elem.slug}</h2>
+      <pre><code>{elem.body}</code></pre>
+    </>
+  ))}
+  
+  <h1 id="a-blog">Статьи</h1>
+  {postFiles.map(elem => (
+    <>
+      <h2>{elem.slug}</h2>
+      <pre><code>{elem.body}</code></pre>
+    </>
+  ))}  
+  
+  <h1 id="a-portfolio">Портфолио</h1>
+  {portfolioFiles.map(elem => (
+    <>
+      <h2>{elem.slug}</h2>
+      <pre><code>{elem.body}</code></pre>
+    </>
+  ))}
+
+  <h1 id="a-research">Research</h1>
+  {researchFiles.map(elem => (
+    <>
+      <h2>{elem.slug}</h2>
+      <pre><code>{elem.body}</code></pre>
+    </>
+  ))}
+
+  <h1 id="a-design2dev">design2dev</h1>
+  {design2devFiles.map(elem => (
+    <>
+      <h2>{elem.slug}</h2>
+      <pre><code>{elem.body}</code></pre>
+    </>
+  ))}
+
+  <h1 id="a-cheatsheets">cheatsheets</h1>
+  {cheatsheetsFiles.map(elem => (
+    <>
+      <h2>{elem.slug}</h2>
+      <pre><code>{elem.body}</code></pre>
+    </>
+  ))}
+
+  <h1 id="a-industries">industries</h1>
+  {industriesFiles.map(elem => (
+    <>
+      <h2>{elem.slug}</h2>
+      <pre><code>{elem.body}</code></pre>
+    </>
+  ))}
+
+  <h1 id="a-interfaceTypes">interface types</h1>
+  {interfaceTypesFiles.map(elem => (
+    <>
+      <h2>{elem.slug}</h2>
+      <pre><code>{elem.body}</code></pre>
+    </>
+  ))}
+
+</Layout>
