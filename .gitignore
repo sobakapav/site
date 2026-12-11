@@ -40,3 +40,4 @@ pnpm-lock.yaml
 /src/assets/images/portfolio/yota/Создание сообщения.jpg
 /src/pages/test-slider.astro
 /*.ps1
+/src/pages/listCollectionsFull.astro
