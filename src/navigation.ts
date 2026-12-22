@@ -104,6 +104,10 @@ export const headerData = {
           text: 'Госсектор',
           href: getPermalink('/industries/govtech'),
         },
+        {
+          text: 'Устройства и приборы',
+          href: getPermalink('/interface-types/gui'),
+        },
       ],
      },  
     {
