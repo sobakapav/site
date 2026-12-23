@@ -92,6 +92,7 @@ import '~/components/main/Bento.less';
           <li><a class="underline-offset-4 decoration-1" href="/industries/logistics">Логистика и транспорт</a></li>
           <li><a class="underline-offset-4 decoration-1" href="/industries/govtech">Госсектор</a></li>
           <li><a class="underline-offset-4 decoration-1" href="/portfolio#telecom">Телеком</a></li>
+          <li><a class="underline-offset-4 decoration-1" href="/interface-types/gui">Устройства и приборы</a></li>
         </ul> 
       </div>
     </div>
@@ -99,18 +100,16 @@ import '~/components/main/Bento.less';
     <LogoTabComponent />
   </div>
    
-  <div class="w-full aspect-video">
-    <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/lTv-jYVKgi4" title="Как мы пишем кейсы о дизайне интерфейсов" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  </div>
+  <CardSlider cases={['fastvps', 'tmh', 'qiwi', 'pangeo', 'res', 'tis', 'raisa', 'gazprom-neft']} delay={6}/> 
    
   <div class="gap-4">
     <div class="flex justify-between mb-4">
-      <h2 class="text-xl font-heading tracking-widest leading-none text-[--aw-color-hund] dark:text-[--aw-color-pink] mb-4">Research & Development</h2>
+      <h2 class="text-xl font-heading tracking-widest leading-none text-[--aw-color-hund] dark:text-[--aw-color-pink]">Research & Development</h2>
       {/*<div class="bg-[#E6E6E6] dark:bg-[--aw-color-hund] px-5 py-[10px] flex flex-row align-center max-w-[167px] max-h-11 mt-[-12px] text-sm">
         <a href="/services">Экспертиза →</a>
       </div>*/}
     </div>
-    
+
     <div class="flex flex-row flex-wrap md:flex-nowrap gap-6 mt-6">
       <a class="flex flex-col no-underline" href="/publications"><div class="text-[52px] font-heading leading-none ml-[-8px]">100+</div><span class="underline underline-offset-4 decoration-1">статей об интерфейсах</span></a>
       <a class="flex flex-col no-underline" href="/cheatsheets"><div class="text-[52px] font-heading leading-none ml-[-8px]">100+</div><span class="underline underline-offset-4 decoration-1">шпаргалок по дизайну</span></a> 
@@ -125,22 +124,37 @@ import '~/components/main/Bento.less';
     
   </div>
   
-  
-  <div class="gap-4">
+  <div class="gap-4 bg-[#212121]">
     <h2 class="text-xl font-heading tracking-widest leading-none text-[--aw-color-pink] mb-4">Шпаргалка дня</h2>
     <a href="https://sobakapav.ru/cheatsheets/component-design">
       <h3 class="text-4xl sm:text-[52px] sm:leading-none font-heading text-white mb-4">Как и зачем использовать дизайн в компонентах</h3>
       <div class="text-[#929292]">Элементы интерфейса • Библиотека компонентов • Figma components</div>
     </a>
   </div>
+  
 </div>
 
 <div class="bento-grid4 grid max-w-7xl mx-auto px-4 sm:px-6 mb-8 md:mb-8 mt-6 gap-6">
-  <CardSlider cases={['tmh', 'qiwi', 'pangeo', 'res', 'tis', 'raisa', 'gazprom-neft']} delay={6}/>
+  <div class="w-full">
+    <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/lTv-jYVKgi4" title="Как мы пишем кейсы о дизайне интерфейсов" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    
+    <div class="gap-4 mt-6 md:p-6 lg:p-8 bg-[#212121]">
+       <h2 class="text-xl font-heading tracking-widest leading-none text-[--aw-color-pink] mb-2">Отвечаем по всем каналам — сразу человек и сразу по делу</h2>
+       <div class="flex flex-col gap-4">
+         <h3 class="font-heading text-3xl text-white md:text-[97px] lg:text-[52px] xl:text-[86px] leading-none no-underline">{SITE.phone}</h3>
+         <div class="flex flex-col lg:flex-row gap-2 justify-between text-white">
+           <a class="no-underline hover:underline underline-offset-4 text-base" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+           <a href={SITE.telegramContact.link} class="flex items-center no-underline hover:underline underline-offset-4 text-base">@sobakapavpro<Icon height="27px" width="27px" name="tabler:brand-telegram" class="ml-2" /></a>
+           {/*<a href={`https://wa.me/message/${SITE.whatsup}`} class="flex items-center no-underline hover:underline underline-offset-4 text-base">WhatsApp <Icon height="25px" width="25px" name="tabler:brand-whatsapp" class="ml-2" /></a>*/}
+           <a class="no-underline hover:underline underline-offset-4 text-base" href="https://drive.google.com/file/d/10KQmsKqpwTGowSKEy_9YpZ6BvsztXjUJ/view?usp=sharing">Реквизиты в PDF</a>
+         </div>
+       </div>
+     </div> 
+  </div>
    
   <div class="gap-4">
     
-    <div class="flex justify-between mb-4">
+    <div class="flex justify-between">
       <h2 class="text-xl font-heading tracking-widest leading-none text-[--aw-color-hund] mb-4">Новости</h2>
       <div class="flex flex-row gap-6 ">
         <a class="" href="https://vc.ru/u/230065-sobaka-pavlova"><div class=""><Image src="~/assets/images/services/vc.svg" layout="constrained-height" height={36} alt="VC" /></div></a>
